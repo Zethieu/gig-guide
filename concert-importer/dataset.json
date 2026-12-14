@@ -1,0 +1,159 @@
+{
+  "venues": [
+    {
+      "name": "De Kreun",
+      "city": "Kortrijk",
+      "capacity": 500
+    },
+    {
+      "name": "Wilde Westen Club",
+      "city": "Kortrijk",
+      "capacity": 250
+    },
+    {
+      "name": "Vooruit Theaterzaal",
+      "city": "Gent",
+      "capacity": 800
+    },
+    {
+      "name": "Het Depot",
+      "city": "Leuven",
+      "capacity": 850
+    },
+    {
+      "name": "Ancienne Belgique",
+      "city": "Brussel",
+      "capacity": 2000
+    }
+  ],
+  "concerts": [
+    {
+      "artist": "Echo Lane",
+      "date": "2027-01-15",
+      "price": 22.0,
+      "genre": "Indie",
+      "venue": "Wilde Westen Club",
+      "soldOut": false
+    },
+    {
+      "artist": "The Narrow Gauge",
+      "date": "2027-01-22",
+      "price": 18.5,
+      "genre": "Folk",
+      "venue": "De Kreun",
+      "soldOut": false
+    },
+    {
+      "artist": "Moira Vos",
+      "date": "2027-01-29",
+      "price": 28.0,
+      "genre": "Pop",
+      "venue": "Vooruit Theaterzaal",
+      "soldOut": false
+    },
+    {
+      "artist": "Static Bloom",
+      "date": "2027-02-05",
+      "price": 24.0,
+      "genre": "Electronic",
+      "venue": "Het Depot",
+      "soldOut": false
+    },
+    {
+      "artist": "Brass Avenue",
+      "date": "2027-02-12",
+      "price": 19.0,
+      "genre": "Jazz",
+      "venue": "Wilde Westen Club",
+      "soldOut": false
+    },
+    {
+      "artist": "Lowlands Choir",
+      "date": "2027-02-19",
+      "price": 15.0,
+      "genre": "Classical",
+      "venue": "Vooruit Theaterzaal",
+      "soldOut": false
+    },
+    {
+      "artist": "Kilowatt Kids",
+      "date": "2027-02-26",
+      "price": 32.5,
+      "genre": "Rock",
+      "venue": "Ancienne Belgique",
+      "soldOut": true
+    },
+    {
+      "artist": "Juno Reyes",
+      "date": "2027-03-05",
+      "price": 26.0,
+      "genre": "Pop",
+      "venue": "De Kreun",
+      "soldOut": false
+    },
+    {
+      "artist": "Night Ferry",
+      "date": "2027-03-12",
+      "price": 21.0,
+      "genre": "Indie",
+      "venue": "Het Depot",
+      "soldOut": false
+    },
+    {
+      "artist": "Ola Mbeki Trio",
+      "date": "2027-03-19",
+      "price": 23.5,
+      "genre": "Jazz",
+      "venue": "Vooruit Theaterzaal",
+      "soldOut": false
+    },
+    {
+      "artist": "Gravel & Glass",
+      "date": "2027-03-26",
+      "price": 29.0,
+      "genre": "Rock",
+      "venue": "Ancienne Belgique",
+      "soldOut": true
+    },
+    {
+      "artist": "Saar Delanghe",
+      "date": "2027-04-02",
+      "price": 17.0,
+      "genre": "Folk",
+      "venue": "Wilde Westen Club",
+      "soldOut": false
+    },
+    {
+      "artist": "Pulse Theory",
+      "date": "2027-04-09",
+      "price": 27.5,
+      "genre": "Electronic",
+      "venue": "Ancienne Belgique",
+      "soldOut": false
+    },
+    {
+      "artist": "The Quiet Hours",
+      "date": "2027-04-16",
+      "price": 20.0,
+      "genre": "Indie",
+      "venue": "De Kreun",
+      "soldOut": false
+    },
+    {
+      "artist": "Marrow",
+      "date": "2027-04-23",
+      "price": 34.0,
+      "genre": "Rock",
+      "venue": "Het Depot",
+      "soldOut": false
+    },
+    {
+      "artist": "Ivy & The Engines",
+      "date": "2027-04-30",
+      "price": 25.0,
+      "genre": "Pop",
+      "venue": "De Kreun",
+      "soldOut": false
+    }
+  ]
+}
