@@ -38,5 +38,9 @@ export default async function fetchApi(
     data = data[0];
   }
 
+  if (data == null || (Array.isArray(data) && data.length === 0)) {
+    throw new Error(`Strapi returned no data for ${url}`);
+  }
+
   return data;
 }
