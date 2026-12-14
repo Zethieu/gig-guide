@@ -1,7 +1,20 @@
 import qs from "qs";
 
+/**
+ * One Strapi entry (a concert or a venue). Fields come from Strapi; the
+ * relations are listed so the editor knows venue.concerts is a list.
+ * @typedef {{ [field: string]: any, venue: StrapiEntry, concerts: StrapiEntry[] }} StrapiEntry
+ */
+
+/**
+ * Fetch from the Strapi REST API at build time.
+ * @param {{ endpoint: string, query?: object, wrappedByKey?: string, wrappedByList?: boolean }} params
+ * @param {RequestInit} [options]
+ * @template [T=StrapiEntry[]] a list of entries, unless wrappedByList is used
+ * @returns {Promise<T>}
+ */
 export default async function fetchApi(
-  { endpoint, query = undefined, wrappedByKey, wrappedByList = undefined },
+  { endpoint, query, wrappedByKey, wrappedByList },
   options = {},
 ) {
   const strapiUrl = import.meta.env.STRAPI_URL;
