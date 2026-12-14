@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "venues",
+  "info": {
+    "singularName": "venue",
+    "pluralName": "venues",
+    "displayName": "Venue"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "capacity": {
+      "type": "integer"
+    },
+    "concerts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::concert.concert",
+      "mappedBy": "venue"
+    }
+  }
+}
