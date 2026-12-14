@@ -8,6 +8,7 @@ export async function getStaticPaths() {
     wrappedByKey: "data",
     query: {
       populate: ["venue"],
+      sort: ["date:asc"],
       pagination: { pageSize: 100 },
     },
   });

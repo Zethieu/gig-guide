@@ -7,6 +7,7 @@ export async function getStaticPaths() {
     endpoint: "venues",
     wrappedByKey: "data",
     query: {
+      sort: ["name:asc"],
       populate: {
         concerts: {
           sort: ["date:asc"],
