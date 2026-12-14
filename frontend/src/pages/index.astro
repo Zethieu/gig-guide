@@ -1,16 +1,17 @@
 ---
+import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import fetchApi from "../lib/strapi.js";
 
-const concerts = await fetchApi({
-  endpoint: "concerts",
-  wrappedByKey: "data",
-  query: {
-    populate: ["venue"],
-    sort: ["date:asc"],
-    pagination: { pageSize: 100 },
-  },
-});
+const concerts = (await getCollection("concerts")).sort((a, b) =>
+  a.data.date.localeCompare(b.data.date),
+);
+
+const items = await Promise.all(
+  concerts.map(async (concert) => ({
+    concert,
+    venue: await getEntry(concert.data.venue),
+  })),
+);
 ---
 
 <BaseLayout title="Concerts">
@@ -18,18 +19,18 @@ const concerts = await fetchApi({
 
   <ul>
     {
-      concerts.map((concert) => (
+      items.map(({ concert, venue }) => (
         <li>
           <h2>
-            <a href={`${import.meta.env.BASE_URL}concert/${concert.documentId}`}>
-              {concert.artist}
+            <a href={`${import.meta.env.BASE_URL}concert/${concert.id}`}>
+              {concert.data.artist}
             </a>
           </h2>
           <p>
-            <time datetime={concert.date}>{concert.date}</time>
-            · {concert.venue.name}
-            · €{concert.price}
-            {concert.soldOut && <strong> · Sold out</strong>}
+            <time datetime={concert.data.date}>{concert.data.date}</time>
+            · {venue.data.name}
+            · €{concert.data.price}
+            {concert.data.soldOut && <strong> · Sold out</strong>}
           </p>
         </li>
       ))

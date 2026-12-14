@@ -1,53 +1,47 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import fetchApi from "../../lib/strapi.js";
 
 export async function getStaticPaths() {
-  const venues = await fetchApi({
-    endpoint: "venues",
-    wrappedByKey: "data",
-    query: {
-      sort: ["name:asc"],
-      populate: {
-        concerts: {
-          sort: ["date:asc"],
-        },
-      },
-      pagination: { pageSize: 100 },
-    },
-  });
+  const venues = await getCollection("venues");
+  const concerts = await getCollection("concerts");
 
   return venues.map((venue) => ({
-    params: { documentId: venue.documentId },
-    props: { venue },
+    params: { documentId: venue.id },
+    props: {
+      venue,
+      concerts: concerts
+        .filter((concert) => concert.data.venue.id === venue.id)
+        .sort((a, b) => a.data.date.localeCompare(b.data.date)),
+    },
   }));
 }
 
-const { venue } = Astro.props;
+const { venue, concerts } = Astro.props;
 ---
 
-<BaseLayout title={`${venue.name} | Concerts`}>
-  <h1>{venue.name}</h1>
+<BaseLayout title={`${venue.data.name} | Concerts`}>
+  <h1>{venue.data.name}</h1>
 
   <dl>
     <dt>City</dt>
-    <dd>{venue.city}</dd>
+    <dd>{venue.data.city}</dd>
 
     <dt>Capacity</dt>
-    <dd>{venue.capacity}</dd>
+    <dd>{venue.data.capacity}</dd>
   </dl>
 
-  <h2>Concerts at {venue.name}</h2>
+  <h2>Concerts at {venue.data.name}</h2>
 
   <ul>
     {
-      venue.concerts.map((concert) => (
+      concerts.map((concert) => (
         <li>
-          <a href={`${import.meta.env.BASE_URL}concert/${concert.documentId}`}>
-            {concert.artist}
+          <a href={`${import.meta.env.BASE_URL}concert/${concert.id}`}>
+            {concert.data.artist}
           </a>
-          · <time datetime={concert.date}>{concert.date}</time>
-          {concert.soldOut && <strong> · Sold out</strong>}
+          · <time datetime={concert.data.date}>{concert.data.date}</time>
+          {concert.data.soldOut && <strong> · Sold out</strong>}
         </li>
       ))
     }
