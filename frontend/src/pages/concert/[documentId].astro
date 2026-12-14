@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import fetchApi from "../../lib/strapi.js";
+
+export async function getStaticPaths() {
+  const concerts = await fetchApi({
+    endpoint: "concerts",
+    wrappedByKey: "data",
+    query: {
+      populate: ["venue"],
+      pagination: { pageSize: 100 },
+    },
+  });
+
+  return concerts.map((concert) => ({
+    params: { documentId: concert.documentId },
+    props: { concert },
+  }));
+}
+
+const { concert } = Astro.props;
+---
+
+<BaseLayout title={`${concert.artist} | Concerts`}>
+  <h1>{concert.artist}</h1>
+
+  <dl>
+    <dt>Date</dt>
+    <dd><time datetime={concert.date}>{concert.date}</time></dd>
+
+    <dt>Price</dt>
+    <dd>€{concert.price}</dd>
+
+    <dt>Genre</dt>
+    <dd>{concert.genre}</dd>
+
+    <dt>Sold out</dt>
+    <dd>{concert.soldOut ? "Yes" : "No"}</dd>
+
+    <dt>Venue</dt>
+    <dd>
+      <a href={`${import.meta.env.BASE_URL}venue/${concert.venue.documentId}`}>
+        {concert.venue.name}
+      </a>
+    </dd>
+  </dl>
+</BaseLayout>
